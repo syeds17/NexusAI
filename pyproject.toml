@@ -1,0 +1,41 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexusai"
+version = "0.1.0"
+description = "Enterprise AI Intelligence and Autonomous Analytics Platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "plotly",
+    "fastapi",
+    "uvicorn[standard]",
+    "streamlit",
+    "pydantic",
+    "python-dotenv",
+    "sqlalchemy",
+    "psycopg[binary]"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff",
+    "jupyter",
+    "ipykernel"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

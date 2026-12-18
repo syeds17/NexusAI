@@ -64,3 +64,36 @@ def test_engine_predictions(capsys):
 
     assert "Random Forest classified" in output
     assert "Linear Regression predicted" in output
+
+def test_get_model_names():
+    engine = AIModelEngine()
+
+    engine.add_model(
+        ClassificationModel("Random Forest", 95.5, 3)
+    )
+    engine.add_model(
+        RegressionModel("Linear Regression", 91.0)
+    )
+
+    assert engine.get_model_names() == [
+        "Random Forest",
+        "Linear Regression",
+    ]
+
+
+def test_run_predictions_returns_list():
+    engine = AIModelEngine()
+
+    engine.add_model(
+        ClassificationModel("Random Forest", 95.5, 3)
+    )
+    engine.add_model(
+        RegressionModel("Linear Regression", 91.0)
+    )
+
+    results = engine.run_predictions("Customer dataset")
+
+    assert isinstance(results, list)
+    assert len(results) == 2
+    assert "Random Forest" in results[0]
+    assert "Linear Regression" in results[1]

@@ -9,11 +9,11 @@ from backend.core.ai_model import (
 class AIModelEngine:
     """Manages multiple AI model objects."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.models: list[AIModel] = []
 
     def add_model(self, model: AIModel) -> None:
-        """Register a model with the engine."""
+        """Register an AI model."""
 
         if not isinstance(model, AIModel):
             raise TypeError("Only AIModel instances are allowed.")
@@ -21,46 +21,56 @@ class AIModelEngine:
         self.models.append(model)
         print(f"Registered model: {model.model_name}")
 
+    def get_model_names(self) -> list[str]:
+        """Return the names of all registered models."""
+
+        return [model.model_name for model in self.models]
+
     def display_models(self) -> None:
-        """Display all registered models."""
+        """Display information about registered models."""
 
         for model in self.models:
             model.display_info()
             print("-" * 30)
 
-    def run_predictions(self, input_data: str) -> None:
-        """Run predictions using all registered models."""
+    def run_predictions(self, input_data: str) -> list[str]:
+        """Run predictions and return all results."""
+
+        results: list[str] = []
 
         for model in self.models:
-            result = model.predict(input_data)
+            result: str = model.predict(input_data)
+            results.append(result)
             print(result)
+
+        return results
 
 
 if __name__ == "__main__":
 
-    # Create model objects
-    classifier1 = ClassificationModel(
+    classifier = ClassificationModel(
         "Random Forest", 95.5, 3
     )
 
     regressor = RegressionModel(
         "Linear Regression", 91.0
     )
-    
-    classifier2 = ClassificationModel(
-            "XGBoost", 96.1, 3
-        )
 
-    # Create the engine
     engine = AIModelEngine()
 
-    # Add models to the engine
-    engine.add_model(classifier1)
+    engine.add_model(classifier)
     engine.add_model(regressor)
-    engine.add_model(classifier2)
+
+    print("\n--- MODEL NAMES ---")
+    names: list[str] = engine.get_model_names()
+    print(names)
 
     print("\n--- REGISTERED MODELS ---")
     engine.display_models()
 
-    print("\n--- MODEL PREDICTIONS ---")
-    engine.run_predictions("Customer dataset")
+    print("\n--- PREDICTIONS ---")
+    predictions: list[str] = engine.run_predictions(
+        "Customer dataset"
+    )
+
+    print("\nTotal predictions:", len(predictions))

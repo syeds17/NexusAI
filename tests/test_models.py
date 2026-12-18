@@ -1,5 +1,6 @@
 
 from backend.core.models import ModelMetadata
+from backend.core.enums import ModelStatus
 
 
 def test_model_metadata_creation():
@@ -34,7 +35,8 @@ def test_model_metadata_default_status():
         algorithm="Classification",
     )
 
-    assert model.status == "active"
+    assert model.status == ModelStatus.ACTIVE
+    assert model.status.value == "active"
 
 
 def test_model_metadata_equality():

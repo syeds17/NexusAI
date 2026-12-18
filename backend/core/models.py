@@ -1,18 +1,17 @@
 
 from dataclasses import dataclass
 from datetime import datetime
+from backend.core.enums import ModelStatus, TaskType
 
 
 @dataclass
 class ModelMetadata:
-    """Stores metadata about an AI model."""
-
     name: str
     accuracy: float
     framework: str
-    algorithm: str
+    algorithm: TaskType
     version: str = "1.0.0"
-    status: str = "active"
+    status: ModelStatus = ModelStatus.ACTIVE
 
 
 @dataclass
@@ -33,18 +32,18 @@ if __name__ == "__main__":
         name="Random Forest",
         accuracy=95.5,
         version="1.0.0",
-        algorithm="Classification",
-        framework="Random Forest",
-        status="active",
+        algorithm=TaskType.CLASSIFICATION,
+        framework="Scikit-learn",
+        status=ModelStatus.ACTIVE,
     )
     
     xgboost = ModelMetadata(
         name="XGBoost",
         accuracy=96.1,
         version="1.0.0",
-        algorithm="Classification",
+        algorithm=TaskType.CLASSIFICATION,
         framework="XGBoost",
-        status="active",
+        status=ModelStatus.DEPLOYED,
     )
     
     linear_regression = ModelMetadata(
@@ -58,6 +57,8 @@ if __name__ == "__main__":
     print(random_forest)
     print(xgboost)
     print(linear_regression)
+    print(random_forest.status.value)
+    print(random_forest.algorithm.value)
 
     # Create prediction result
     result1 = PredictionResult(
